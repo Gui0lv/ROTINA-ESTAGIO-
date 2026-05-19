@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotina Diária – SLN Construtora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red:        #A31C2C;
+    --red-light:  #C4253A;
+    --red-dim:    rgba(163,28,44,0.08);
+    --red-border: rgba(163,28,44,0.22);
+    --gray-dk:    #3A3A3A;
+    --gray-md:    #6B6B6B;
+    --gray-lt:    #9A9A9A;
+    --gray-bg:    #F4F4F4;
+    --gray-card:  #EBEBEB;
+    --border:     #DEDEDE;
+    --border2:    #C8C8C8;
+    --white:      #FFFFFF;
+    --text:       #1E1E1E;
+    --text2:      #555555;
+    --text3:      #888888;
+    --teal:       #0F9070;
+    --blue:       #1A6FB5;
+    --green:      #3A8C28;
+    --amber:      #B87010;
+    --purple:     #6048B0;
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+    --r:  8px;
+    --r-lg: 12px;
+  }
+
+  body {
+    background: var(--white);
+    color: var(--text);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--white);
+    border-bottom: 3px solid var(--red);
+    padding: 0;
+  }
+  .header-inner {
+    display: flex;
+    align-items: stretch;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .header-logo-wrap {
+    background: var(--gray-dk);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .header-logo-wrap img {
+    height: 48px;
+    display: block;
+  }
+  .header-info {
+    padding: 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-left: 1px solid var(--border);
+  }
+  .header-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gray-dk);
+    line-height: 1.1;
+  }
+  .header-title span { color: var(--red); }
+  .header-sub {
+    font-size: 12px;
+    color: var(--gray-md);
+    margin-top: 3px;
+    font-weight: 300;
+  }
+  .header-pills {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: .6rem;
+  }
+  .header-pill {
+    background: var(--gray-bg);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--text2);
+  }
+  .header-pill strong { color: var(--gray-dk); font-weight: 600; }
+
+  /* ── NAV ── */
+  .nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 13px 16px;
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-lt);
+    cursor: pointer;
+    white-space: nowrap;
+    border: none;
+    background: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    transition: all .15s;
+    letter-spacing: .02em;
+  }
+  .nav-tab:hover { color: var(--gray-dk); }
+  .nav-tab.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+
+  /* ── MAIN ── */
+  main { padding: 2rem; max-width: 960px; margin: 0 auto; }
+  .section { display: none; animation: fadeUp .18s ease; }
+  .section.active { display: block; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+
+  /* ── TIMELINE ── */
+  .timeline { display: flex; flex-direction: column; gap: 8px; }
+  .tblock {
+    display: flex;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    background: var(--white);
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .tblock:hover { border-color: var(--border2); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+  .tblock-time {
+    min-width: 80px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 14px 8px;
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700;
+    text-align: center; line-height: 1.5;
+    border-right: 1px solid var(--border);
+  }
+  .tblock-body { flex: 1; padding: 13px 16px; }
+  .tblock-title {
+    font-family: var(--font-display);
+    font-size: 14px; font-weight: 700;
+    color: var(--gray-dk);
+    margin-bottom: 2px;
+  }
+  .tblock-goal { font-size: 12px; color: var(--text3); margin-bottom: 9px; font-weight: 300; font-style: italic; }
+  .tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag { font-size: 11px; font-weight: 500; padding: 3px 9px; border-radius: 20px; border: 1px solid; }
+
+  /* Cores dos blocos — fundo claro */
+  .t-red   { background: #FFF0F1; color: var(--red); border-right-color: #FACCCE; }
+  .t-gray  { background: var(--gray-bg); color: var(--gray-md); border-right-color: var(--border); }
+  .t-teal  { background: #EDF7F4; color: var(--teal); border-right-color: #B8E4D8; }
+  .t-blue  { background: #EDF4FB; color: var(--blue); border-right-color: #B8D4EE; }
+  .t-green { background: #EEF6EB; color: var(--green); border-right-color: #B8DDB0; }
+  .t-amber { background: #FBF5E8; color: var(--amber); border-right-color: #EDD89A; }
+  .t-purp  { background: #F2EFF9; color: var(--purple); border-right-color: #CAC0E8; }
+
+  .c-red   { background: #FFF0F1; color: var(--red);    border-color: #FACCCE; }
+  .c-gray  { background: var(--gray-bg); color: var(--gray-md); border-color: var(--border); }
+  .c-teal  { background: #EDF7F4; color: var(--teal);   border-color: #B8E4D8; }
+  .c-blue  { background: #EDF4FB; color: var(--blue);   border-color: #B8D4EE; }
+  .c-green { background: #EEF6EB; color: var(--green);  border-color: #B8DDB0; }
+  .c-amber { background: #FBF5E8; color: var(--amber);  border-color: #EDD89A; }
+  .c-purp  { background: #F2EFF9; color: var(--purple); border-color: #CAC0E8; }
+
+  /* ── CHECKLIST ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 1.25rem; }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 14px;
+    text-align: center;
+  }
+  .stat-card.hi { border-top: 3px solid var(--red); }
+  .stat-val { font-family: var(--font-display); font-size: 28px; font-weight: 800; color: var(--gray-dk); }
+  .stat-val.red { color: var(--red); }
+  .stat-lbl { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .prog-bar { height: 4px; background: var(--gray-card); border-radius: 2px; margin-bottom: 1.25rem; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--red); border-radius: 2px; transition: width .3s ease; }
+
+  .chk-group { margin-bottom: 1.1rem; }
+  .chk-group-label {
+    font-family: var(--font-display);
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 5px;
+  }
+  .chk-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); overflow: hidden; }
+  .chk-row {
+    display: flex; align-items: center; gap: 11px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: background .1s;
+  }
+  .chk-row:last-child { border-bottom: none; }
+  .chk-row:hover { background: var(--gray-bg); }
+  .chk-row.done { opacity: .5; }
+  .chk-box {
+    width: 18px; height: 18px; flex-shrink: 0;
+    border-radius: 4px;
+    border: 1.5px solid var(--border2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: white;
+    transition: all .15s; background: white;
+  }
+  .chk-row.done .chk-box { background: var(--red); border-color: var(--red); }
+  .chk-text { font-size: 13px; color: var(--text); flex: 1; }
+  .chk-row.done .chk-text { text-decoration: line-through; color: var(--text3); }
+  .reset-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 1rem;
+    background: white;
+    border: 1px solid var(--border2);
+    color: var(--text2);
+    padding: 8px 16px; border-radius: var(--r);
+    font-size: 12px; font-family: var(--font-display); font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .reset-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* ── RESPONSABILIDADES ── */
+  .resp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px,1fr)); gap: 10px; margin-bottom: 10px; }
+  .resp-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.1rem; }
+  .resp-card-label {
+    font-family: var(--font-display);
+    font-size: 10px; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--text3);
+    margin-bottom: 10px;
+  }
+  .resp-item { display: flex; align-items: flex-start; gap: 9px; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+  .resp-item:last-child { border-bottom: none; }
+  .resp-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+  .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
+  .chips-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+  .chip { background: var(--gray-bg); border: 1px solid var(--border); color: var(--text2); font-size: 12px; font-weight: 500; padding: 5px 12px; border-radius: 20px; }
+
+  /* ── RITMO ── */
+  .wr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1.25rem; }
+  @media (max-width:520px) { .wr-grid { grid-template-columns:1fr; } }
+  .wr-box { padding: 14px 16px; border-radius: var(--r-lg); border: 1px solid; }
+  .wr-label { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .wr-text { font-size: 14px; font-style: italic; }
+  .wr-wrong { background: #FFF5F5; border-color: #F5C0C0; }
+  .wr-wrong .wr-label { color: #C0282E; }
+  .wr-wrong .wr-text { color: #B84040; }
+  .wr-right { background: #F0FAF6; border-color: #A8DFC8; }
+  .wr-right .wr-label { color: var(--teal); }
+  .wr-right .wr-text { color: #1A7A5E; }
+
+  .lev-box { background: #EDF4FB; border: 1px solid #B8D4EE; border-radius: var(--r-lg); padding: 1rem 1.3rem; margin-bottom: 1.25rem; }
+  .lev-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 10px; }
+  .lev-days { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lev-day { background: white; border: 1px solid #B8D4EE; border-radius: 8px; padding: 5px 12px; font-size: 12px; }
+  .lev-day strong { color: var(--blue); }
+  .lev-day span { color: var(--text2); }
+
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px,1fr)); gap: 10px; margin-bottom: 1.25rem; }
+  .rule-card { background: var(--white); border: 1px solid var(--border); border-top: 3px solid var(--red); border-radius: var(--r-lg); padding: 1.1rem; }
+  .rule-num { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--gray-card); line-height: 1; margin-bottom: 7px; }
+  .rule-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--gray-dk); margin-bottom: 4px; }
+  .rule-desc { font-size: 12px; color: var(--text3); font-weight: 300; line-height: 1.5; }
+
+  /* ── FECHAMENTO ── */
+  .fech-intro { background: #F0FAF6; border: 1px solid #A8DFC8; border-left: 4px solid var(--teal); border-radius: var(--r-lg); padding: 12px 16px; margin-bottom: 1.25rem; }
+  .fech-intro-title { font-family: var(--font-display); font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+  .fech-intro-body { font-size: 13px; color: var(--text2); }
+  .fech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px,1fr)); gap: 10px; }
+  .fech-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 1.1rem; display: flex; flex-direction: column; gap: 5px; }
+  .fech-icon { font-size: 20px; margin-bottom: 3px; }
+  .fech-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--gray-dk); }
+  .fech-desc { font-size: 12px; color: var(--text3); font-weight: 300; }
+  .fech-tag { margin-top: auto; align-self: flex-start; font-size: 10px; font-weight: 700; font-family: var(--font-display); letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--gray-dk);
+    margin-top: 3rem;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .footer img { height: 32px; display: block; }
+  .footer-line { width: 1px; height: 28px; background: rgba(255,255,255,.2); }
+  .footer span { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 300; }
+
+  @media (max-width:640px) {
+    .header-inner { flex-direction: column; }
+    .header-logo-wrap { padding: 1rem; justify-content: flex-start; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .header-info { border-left: none; border-top: none; padding: 1rem; }
+    main { padding: 1rem; }
+    .nav { padding: 0 1rem; }
+    .footer { padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="header-logo-wrap">
+      <img id="sln-logo" alt="SLN Construtora">
+    </div>
+    <div class="header-info">
+      <div class="header-title">Rotina Diária — <span>Estagiário de Engenharia</span></div>
+      <div class="header-sub">Guia completo de atuação em campo e escritório</div>
+      <div class="header-pills">
+        <div class="header-pill"><strong>07:00</strong> → <strong>13:30</strong></div>
+        <div class="header-pill"><strong>6h30</strong> de jornada</div>
+        <div class="header-pill"><strong>8</strong> blocos</div>
+        <div class="header-pill"><strong>2</strong> conferências/dia</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-tab active" data-tab="horarios">⏱ Horários</div>
+  <div class="nav-tab" data-tab="checklist">✅ Checklist</div>
+  <div class="nav-tab" data-tab="responsabilidades">📋 Responsabilidades</div>
+  <div class="nav-tab" data-tab="ritmo">⚡ Ganhar Ritmo</div>
+  <div class="nav-tab" data-tab="fechamento">🚩 Fechamento</div>
+</nav>
+
+<main>
+
+  <!-- HORÁRIOS -->
+  <div id="horarios" class="section active">
+    <div class="timeline">
+
+      <div class="tblock">
+        <div class="tblock-time t-red">07:00<br>–<br>07:20</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Planejamento do Dia</div>
+          <div class="tblock-goal">Organizar prioridades antes da correria da obra</div>
+          <div class="tags">
+            <span class="tag c-red">Verificar atividades</span>
+            <span class="tag c-red">Conferir terceirizados</span>
+            <span class="tag c-red">Checar equipamentos</span>
+            <span class="tag c-red">Pendências do dia anterior</span>
+            <span class="tag c-red">Alinhar com engenheira/mestre</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-teal">07:20<br>–<br>08:30</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Acompanhamento de Campo</div>
+          <div class="tblock-goal">Criar ritmo de obra e percepção técnica</div>
+          <div class="tags">
+            <span class="tag c-teal">Acompanhar execução</span>
+            <span class="tag c-teal">Verificar produtividade</span>
+            <span class="tag c-teal">Conferir materiais</span>
+            <span class="tag c-teal">Registrar fotos</span>
+            <span class="tag c-teal">Identificar problemas</span>
+            <span class="tag c-teal">Anotar qtd executada</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-blue">08:30<br>–<br>10:00</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Levantamento de Projeto</div>
+          <div class="tblock-goal">Desenvolver leitura de projeto e agilidade</div>
+          <div class="tags">
+            <span class="tag c-blue">Por elemento (ex: só vigas)</span>
+            <span class="tag c-blue">Por bloco/setor</span>
+            <span class="tag c-blue">Entregas pequenas</span>
+            <span class="tag c-blue">Meta com horário definido</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-red">10:00<br>–<br>10:20</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Conferência com Engenheira</div>
+          <div class="tblock-goal">Evitar erro acumulado — checar antes de avançar</div>
+          <div class="tags">
+            <span class="tag c-red">O que levantou</span>
+            <span class="tag c-red">Dificuldades</span>
+            <span class="tag c-red">O que falta</span>
+            <span class="tag c-red">Dúvidas técnicas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-blue">10:20<br>–<br>11:20</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Medição de Contratos / Terceirizados</div>
+          <div class="tblock-goal">Aprender a medir, registrar, validar e fotografar</div>
+          <div class="tags">
+            <span class="tag c-blue">Avanço físico</span>
+            <span class="tag c-blue">Serviços executados</span>
+            <span class="tag c-blue">Registrar produção</span>
+            <span class="tag c-blue">Atualizar planilhas</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-gray">11:20<br>–<br>12:00</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Controle de Máquinas e Equipamentos</div>
+          <div class="tblock-goal">Entender o custo real da obra</div>
+          <div class="tags">
+            <span class="tag c-gray">Horas trabalhadas</span>
+            <span class="tag c-gray">Chegada e saída</span>
+            <span class="tag c-gray">Equipamento parado</span>
+            <span class="tag c-gray">Planilha de aluguel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-green">12:00<br>–<br>13:00</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Organização Técnica</div>
+          <div class="tblock-goal">Consolidar registros e preparar o dia seguinte</div>
+          <div class="tags">
+            <span class="tag c-green">Atualizar planilhas</span>
+            <span class="tag c-green">Organizar fotos</span>
+            <span class="tag c-green">Salvar arquivos</span>
+            <span class="tag c-green">Diário de obra</span>
+            <span class="tag c-green">Separar pendências</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tblock">
+        <div class="tblock-time t-purp">13:00<br>–<br>13:30</div>
+        <div class="tblock-body">
+          <div class="tblock-title">Fechamento do Dia</div>
+          <div class="tblock-goal">Entrega completa antes de sair</div>
+          <div class="tags">
+            <span class="tag c-purp">O que foi feito</span>
+            <span class="tag c-purp">O que ficou pendente</span>
+            <span class="tag c-purp">Problemas encontrados</span>
+            <span class="tag c-purp">O que resolver amanhã</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHECKLIST -->
+  <div id="checklist" class="section">
+    <div class="stats-row">
+      <div class="stat-card hi">
+        <div class="stat-val red" id="done-count">0</div>
+        <div class="stat-lbl">concluídos</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="total-count">24</div>
+        <div class="stat-lbl">total de itens</div>
+      </div>
+      <div class="stat-card hi">
+        <div class="stat-val red" id="pct-val">0%</div>
+        <div class="stat-lbl">progresso do dia</div>
+      </div>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="chk-container"></div>
+    <button class="reset-btn" onclick="resetAll()">↺ Resetar para amanhã</button>
+  </div>
+
+  <!-- RESPONSABILIDADES -->
+  <div id="responsabilidades" class="section">
+    <div class="resp-grid">
+      <div class="resp-card">
+        <div class="resp-card-label" style="color:var(--teal)">🏗 Campo</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--teal)"></div>Acompanhar equipes de execução</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--teal)"></div>Registrar produtividade diária</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--teal)"></div>Fiscalizar execução dos serviços</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--teal)"></div>Conferir máquinas e equipamentos</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-card-label" style="color:var(--blue)">🏢 Escritório</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--blue)"></div>Levantamento de projeto</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--blue)"></div>Medição de contratos</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--blue)"></div>Atualização de planilhas</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--blue)"></div>Organização documental</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="resp-grid">
+      <div class="resp-card">
+        <div class="resp-card-label" style="color:var(--red)">👤 Postura Cobrada</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--red)"></div>Pontualidade no horário</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--red)"></div>Agilidade na execução</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--red)"></div>Organização dos registros</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--red)"></div>Comunicação clara e direta</div>
+      </div>
+      <div class="resp-card">
+        <div class="resp-card-label" style="color:var(--gray-md)">📐 Técnica Cobrada</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--gray-md)"></div>Leitura de projeto</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--gray-md)"></div>Conferência de execução</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--gray-md)"></div>Quantitativos de serviços</div>
+        <div class="resp-item"><div class="resp-dot" style="background:var(--gray-md)"></div>Medição correta</div>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="resp-card">
+      <div class="resp-card-label" style="color:var(--gray-lt)">⚙ Gestão Cobrada</div>
+      <div class="chips-wrap">
+        <span class="chip">Registro diário</span>
+        <span class="chip">Controle de planilhas</span>
+        <span class="chip">Planejamento</span>
+        <span class="chip">Checklist preenchido</span>
+        <span class="chip">Relatório fotográfico</span>
+        <span class="chip">Diário de obra atualizado</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- RITMO -->
+  <div id="ritmo" class="section">
+    <div class="wr-grid">
+      <div class="wr-box wr-wrong">
+        <div class="wr-label">✗ Errado</div>
+        <div class="wr-text">"Faz o levantamento"</div>
+      </div>
+      <div class="wr-box wr-right">
+        <div class="wr-label">✓ Certo</div>
+        <div class="wr-text">"Levanta só as vigas do Bloco B até 10h"</div>
+      </div>
+    </div>
+    <div class="lev-box">
+      <div class="lev-title">Divisão ideal do levantamento — nunca passar o projeto inteiro</div>
+      <div class="lev-days">
+        <div class="lev-day"><strong>Hoje:</strong> <span>só as vigas</span></div>
+        <div class="lev-day"><strong>Amanhã:</strong> <span>só os pisos</span></div>
+        <div class="lev-day"><strong>Depois:</strong> <span>só a alvenaria</span></div>
+        <div class="lev-day"><strong>Regra:</strong> <span>entregas pequenas e conferidas</span></div>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-card">
+        <div class="rule-num">01</div>
+        <div class="rule-title">Escopo fechado</div>
+        <div class="rule-desc">Elemento, bloco e horário definidos. Sem isso o estagiário fica perdido.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">02</div>
+        <div class="rule-title">Prazo curto</div>
+        <div class="rule-desc">Sem prazo: lentidão, perda de foco, enrolação sem perceber.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">03</div>
+        <div class="rule-title">2 conferências/dia</div>
+        <div class="rule-desc">Manhã e antes de sair. Evita erro acumulado e acelera o aprendizado.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">04</div>
+        <div class="rule-title">Metas simples</div>
+        <div class="rule-desc">1 levantamento · 1 medição · relatório fotográfico. Visível e alcançável.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-num">05</div>
+        <div class="rule-title">Registrar tudo</div>
+        <div class="rule-desc">Checklist, fotos, planilha, relatório. Hábito que dura a carreira toda.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FECHAMENTO -->
+  <div id="fechamento" class="section">
+    <div class="fech-intro">
+      <div class="fech-intro-title">🚩 Entrega obrigatória — 13:00 às 13:30</div>
+      <div class="fech-intro-body">O estagiário deve apresentar os 4 pontos abaixo antes de sair. Sem exceção.</div>
+    </div>
+    <div class="fech-grid">
+      <div class="fech-card">
+        <div class="fech-icon">✅</div>
+        <div class="fech-title">O que foi feito</div>
+        <div class="fech-desc">Atividades concluídas, com quantitativo e local.</div>
+        <span class="fech-tag c-green">Realizado</span>
+      </div>
+      <div class="fech-card">
+        <div class="fech-icon">⏳</div>
+        <div class="fech-title">O que ficou pendente</div>
+        <div class="fech-desc">Não concluído, com justificativa e estimativa.</div>
+        <span class="fech-tag c-amber">Pendência</span>
+      </div>
+      <div class="fech-card">
+        <div class="fech-icon">⚠️</div>
+        <div class="fech-title">Problemas encontrados</div>
+        <div class="fech-desc">Ocorrências, falta de material, equipe parada, conflito.</div>
+        <span class="fech-tag c-red">Ocorrência</span>
+      </div>
+      <div class="fech-card">
+        <div class="fech-icon">📅</div>
+        <div class="fech-title">O que resolver amanhã</div>
+        <div class="fech-desc">Prioridades mapeadas para agilizar o planejamento de 07:00.</div>
+        <span class="fech-tag c-purp">Próximo dia</span>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <img id="sln-logo-footer" alt="SLN Construtora">
+  <div class="footer-line"></div>
+  <span>SLN Construtora · Rotina de Estagiário de Engenharia</span>
+</footer>
+
+<script>
+const LOGO_SRC = 'data:image/jpeg;base64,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';
+document.getElementById('sln-logo').src = LOGO_SRC;
+document.getElementById('sln-logo-footer').src = LOGO_SRC;
+
+const checks = [
+  {id:'p1',cat:'Planejamento (07:00–07:20)',text:'Verificar atividades do dia'},
+  {id:'p2',cat:'Planejamento (07:00–07:20)',text:'Conferir terceirizados presentes'},
+  {id:'p3',cat:'Planejamento (07:00–07:20)',text:'Conferir equipamentos e máquinas'},
+  {id:'p4',cat:'Planejamento (07:00–07:20)',text:'Atualizar pendências do dia anterior'},
+  {id:'p5',cat:'Planejamento (07:00–07:20)',text:'Alinhar prioridades com engenheira/mestre'},
+  {id:'c1',cat:'Campo (07:20–08:30)',text:'Acompanhar execução dos serviços'},
+  {id:'c2',cat:'Campo (07:20–08:30)',text:'Verificar produtividade das equipes'},
+  {id:'c3',cat:'Campo (07:20–08:30)',text:'Conferir se equipes têm material'},
+  {id:'c4',cat:'Campo (07:20–08:30)',text:'Registrar fotos da execução'},
+  {id:'c5',cat:'Campo (07:20–08:30)',text:'Identificar e anotar problemas'},
+  {id:'l1',cat:'Levantamento (08:30–10:00)',text:'Realizar levantamento do elemento definido'},
+  {id:'l2',cat:'Levantamento (08:30–10:00)',text:'Registrar quantidades levantadas'},
+  {id:'cf',cat:'Conferência (10:00–10:20)',text:'Apresentar levantamento para a engenheira'},
+  {id:'m1',cat:'Medição (10:20–11:20)',text:'Conferir avanço físico dos contratos'},
+  {id:'m2',cat:'Medição (10:20–11:20)',text:'Medir e registrar serviços executados'},
+  {id:'m3',cat:'Medição (10:20–11:20)',text:'Atualizar planilha de medição'},
+  {id:'q1',cat:'Máquinas (11:20–12:00)',text:'Conferir horas trabalhadas'},
+  {id:'q2',cat:'Máquinas (11:20–12:00)',text:'Registrar chegada e saída de equipamentos'},
+  {id:'q3',cat:'Máquinas (11:20–12:00)',text:'Atualizar planilha de aluguel'},
+  {id:'o1',cat:'Organização (12:00–13:00)',text:'Organizar e nomear fotos do dia'},
+  {id:'o2',cat:'Organização (12:00–13:00)',text:'Atualizar diário de obra'},
+  {id:'o3',cat:'Organização (12:00–13:00)',text:'Separar pendências do próximo dia'},
+  {id:'f1',cat:'Fechamento (13:00–13:30)',text:'Entregar relatório: feito + pendente + problemas + amanhã'},
+  {id:'f2',cat:'Fechamento (13:00–13:30)',text:'Confirmar arquivos salvos e organizados'},
+];
+
+let state = {};
+checks.forEach(c => state[c.id] = false);
+
+function renderChecklist() {
+  const cats = [...new Set(checks.map(c => c.cat))];
+  let html = '';
+  cats.forEach(cat => {
+    const items = checks.filter(c => c.cat === cat);
+    html += `<div class="chk-group"><div class="chk-group-label">${cat}</div><div class="chk-card">`;
+    items.forEach(c => {
+      html += `<div class="chk-row ${state[c.id]?'done':''}" onclick="toggle('${c.id}')">
+        <div class="chk-box">${state[c.id]?'✓':''}</div>
+        <span class="chk-text">${c.text}</span>
+      </div>`;
+    });
+    html += '</div></div>';
+  });
+  document.getElementById('chk-container').innerHTML = html;
+  const done = Object.values(state).filter(Boolean).length;
+  const total = checks.length;
+  const pct = Math.round(done/total*100);
+  document.getElementById('done-count').textContent = done;
+  document.getElementById('total-count').textContent = total;
+  document.getElementById('pct-val').textContent = pct + '%';
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+function toggle(id) { state[id] = !state[id]; renderChecklist(); }
+function resetAll() { checks.forEach(c => state[c.id] = false); renderChecklist(); }
+
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+
+renderChecklist();
+</script>
+</body>
+</html>
